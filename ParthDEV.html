@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ParthDeb | Two developers who build what you need</title>
+<meta name="description" content="ParthDeb is a two-person studio. Websites, apps, backends, AI agents, chatbots and automation, built and shipped by Parthib and Debashis.">
+<meta property="og:title" content="ParthDeb | You bring the idea. The two of us ship it.">
+<meta property="og:description" content="Websites, apps, backends, AI agents, chatbots and automation, built by a two-person studio.">
+<meta name="theme-color" content="#0E0820">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300..800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0E0820;
+  --cobalt:#5B3BEB;
+  --deep:#24124D;
+  --ink:#120A24;
+  --paper:#FBF7EC;
+  --mango:#FFB627;   /* Parthib */
+  --mint:#7CF5C4;    /* Debashis */
+  --display:"Bricolage Grotesque","Arial Narrow",system-ui,sans-serif;
+  --body:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --wrap:1120px;
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:radial-gradient(90vw 70vh at 12% -5%,#3A1C8C 0%,transparent 60%) fixed,radial-gradient(70vw 60vh at 105% 35%,#0F4A52 0%,transparent 60%) fixed,radial-gradient(80vw 60vh at 30% 110%,#4A1746 0%,transparent 60%) fixed,var(--bg);color:var(--paper);font-family:var(--body);font-size:1.0625rem;line-height:1.55;overflow-x:hidden}
+h1,h2,h3{font-family:var(--display);line-height:1.02;margin:0;letter-spacing:-.025em}
+h2{font-size:clamp(2.3rem,7vw,4.6rem);font-weight:700}
+h3{font-size:1.45rem;font-weight:700;letter-spacing:-.015em}
+p{margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--mango);outline-offset:3px;border-radius:4px}
+.wrap{width:min(var(--wrap),100% - 2.5rem);margin-inline:auto}
+.band{padding-block:clamp(4rem,10vw,8rem)}
+.band-deep{background:rgb(36 18 77 /.38);border-block:1px solid rgb(251 247 236 /.08)}
+.band-ink{background:rgb(6 3 14 /.6);border-block:1px solid rgb(251 247 236 /.08)}
+section[id]{scroll-margin-top:4rem}
+.lede{max-width:34rem;font-size:1.15rem;opacity:.9;margin-top:1.1rem}
+
+#grid{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:3.25rem;padding:.8rem 1.5rem;border-radius:999px;border:2px solid transparent;font-weight:700;text-decoration:none;transition:transform .15s,background .15s}
+.btn:active{transform:scale(.97)}
+.btn-main{background:var(--mango);color:var(--ink)}
+.btn-main:hover{background:#ffc552}
+.btn-line{border-color:var(--paper);background:transparent;color:var(--paper)}
+.btn-line:hover{background:var(--paper);color:var(--ink)}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(10px)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;height:4rem}
+.logo{font-family:var(--display);font-weight:800;font-size:1.45rem;letter-spacing:-.04em;text-decoration:none}
+.logo b{color:var(--mango);font-weight:800}.logo i{color:var(--mint);font-style:normal}
+.nav-links{display:flex;gap:1.6rem;align-items:center}
+.nav-links a{text-decoration:none;font-weight:600;font-size:.98rem}
+.nav-links a:not(.btn):hover{text-decoration:underline;text-underline-offset:5px}
+.nav .btn{min-height:2.6rem;padding:.4rem 1.1rem}
+@media (max-width:720px){.nav-links a:not(.btn){display:none}}
+
+/* hero */
+.hero{min-height:calc(100svh - 4rem);display:flex;flex-direction:column;justify-content:center;padding-block:2.5rem 4rem;overflow:hidden}
+.mark{display:flex;justify-content:center;font-size:clamp(4rem,17.5vw,15.5rem);font-weight:500;letter-spacing:-.055em;line-height:.9;user-select:none;white-space:nowrap}
+.half{display:inline-flex}
+.half-p{color:var(--mango);animation:joinL 1s cubic-bezier(.2,1.25,.35,1) both}
+.half-d{color:var(--mint);animation:joinR 1s cubic-bezier(.2,1.25,.35,1) both}
+.mark .ch{display:inline-block;font-variation-settings:"wght" var(--w,560);transition:font-variation-settings .25s ease-out}
+@keyframes joinL{from{transform:translateX(-45vw) rotate(-6deg);opacity:0}}
+@keyframes joinR{from{transform:translateX(45vw) rotate(6deg);opacity:0}}
+.hero-rest{animation:rise .7s .75s both}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}
+.hero-copy{display:grid;gap:1.5rem;margin-top:clamp(1.5rem,4vw,3rem);grid-template-columns:1.1fr 1fr;align-items:end}
+.hero-copy h2{font-size:clamp(1.9rem,4.6vw,3.4rem);font-weight:600}
+.hero-copy p{font-size:1.15rem;opacity:.92;max-width:30rem}
+.hero-cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.4rem}
+@media (max-width:820px){.hero-copy{grid-template-columns:1fr}}
+
+/* duo */
+.duo-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(1rem,3vw,2.5rem);margin-top:3rem}
+.dev{--c:var(--mango);position:relative;display:block;width:100%;text-align:left;border:0;padding:0;background:none;perspective:900px}
+.dev[data-dev="debashis"]{--c:var(--mint)}
+.dev-in{display:block;background:var(--c);color:var(--ink);border-radius:2rem;padding:clamp(1.1rem,3vw,2.2rem);transition:transform .2s ease-out;transform:rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));will-change:transform}
+.dev:nth-child(1) .dev-in{border-bottom-right-radius:.4rem}
+.dev:nth-child(2) .dev-in{border-bottom-left-radius:.4rem}
+.avatar{display:block;width:min(100%,15rem);aspect-ratio:1;margin-inline:auto}
+.avatar svg,.avatar img{width:100%;height:100%;display:block;border-radius:50%;object-fit:cover}
+.dev-name{display:block;font-family:var(--display);font-weight:800;font-size:clamp(1.5rem,5vw,3rem);letter-spacing:-.03em;line-height:1;margin-top:1rem}
+.dev-role{display:block;font-weight:600;margin-top:.45rem;font-size:clamp(.9rem,2.4vw,1.05rem)}
+.dev-open{display:inline-block;margin-top:1rem;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.pupil{transition:transform .12s ease-out}
+
+/* dossier dialog */
+dialog.sheet{--c:var(--mango);border:0;padding:0;margin:0;width:100vw;height:100dvh;max-width:none;max-height:none;background:var(--c);color:var(--ink);overflow-y:auto;clip-path:circle(0 at var(--x,50%) var(--y,50%));transition:clip-path .65s cubic-bezier(.6,0,.2,1)}
+dialog.sheet.open{clip-path:circle(150vmax at var(--x,50%) var(--y,50%))}
+dialog.sheet::backdrop{background:transparent}
+.sheet-in{width:min(1000px,100% - 2.5rem);margin-inline:auto;padding-block:5rem 4rem}
+.sheet-close{position:fixed;top:1rem;right:1rem;z-index:2;width:3rem;height:3rem;border-radius:50%;border:0;background:var(--ink);color:var(--paper);font-size:1.4rem;line-height:1}
+.sheet-head{display:grid;grid-template-columns:auto 1fr;gap:clamp(1rem,4vw,2.5rem);align-items:center}
+.sheet-head .avatar{width:clamp(6.5rem,24vw,12rem);margin:0}
+.sheet h2{font-size:clamp(2.4rem,9vw,5.5rem);font-weight:800}
+.sheet .role{font-weight:700;font-size:1.1rem;margin-top:.5rem}
+.sheet .bio{font-size:1.2rem;max-width:44rem;margin-top:2rem}
+.sheet-cols{display:grid;grid-template-columns:1fr 1fr;gap:2.5rem 3rem;margin-top:2.75rem}
+@media (max-width:760px){.sheet-cols{grid-template-columns:1fr}}
+.sheet h3{margin-bottom:1rem}
+.sheet .stagger>*{opacity:0;transform:translateY(16px)}
+.sheet.open .stagger>*{opacity:1;transform:none;transition:opacity .45s,transform .45s;transition-delay:calc(.3s + var(--i,0)*70ms)}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem;list-style:none;padding:0;margin:0}
+.chips li{padding:.3rem .8rem;border-radius:999px;border:1.5px solid currentColor;font-weight:600;font-size:.92rem}
+.jobs,.plain{list-style:none;padding:0;margin:0;display:grid;gap:1.1rem}
+.jobs li{padding-left:1.1rem;border-left:3px solid var(--ink)}
+.jobs strong{display:block;font-size:1.05rem}
+.jobs span{display:block;font-size:.92rem;font-weight:600;opacity:.75}
+.plain li{font-weight:600}
+.sheet-links{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:2.75rem}
+.sheet-links a{background:var(--ink);color:var(--paper);padding:.7rem 1.2rem;border-radius:999px;font-weight:700;text-decoration:none}
+
+/* services */
+.svc{list-style:none;padding:0;margin:3rem 0 0;border-top:2px solid rgb(251 247 236 /.25)}
+.svc li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:.4rem 2rem;padding:1.4rem 0;border-bottom:2px solid rgb(251 247 236 /.25);align-items:baseline;transition:padding .25s,color .25s}
+.svc li:hover{padding-left:1rem;color:var(--mint)}
+.svc li:nth-child(odd):hover{color:var(--mango)}
+.svc strong{font-family:var(--display);font-size:clamp(1.5rem,4.4vw,2.6rem);font-weight:700;letter-spacing:-.025em;line-height:1.05}
+.svc span{opacity:.9}
+@media (max-width:720px){.svc li{grid-template-columns:1fr}}
+
+/* book */
+.book-stage{perspective:2200px;margin-top:3rem;padding-block:1rem}
+.book{position:relative;width:min(940px,100%);height:580px;margin-inline:auto;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.3,.1,.2,1)}
+.book.closed{transform:translateX(-25%)}
+.leaf{position:absolute;top:0;left:50%;width:50%;height:100%;transform-origin:left center;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.3,.1,.2,1);cursor:pointer}
+.leaf.flipped{transform:rotateY(-180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;overflow:hidden;background:var(--paper);color:var(--ink);padding:clamp(1.4rem,3vw,2.4rem);display:flex;flex-direction:column}
+.face.front{border-radius:.3rem 1.2rem 1.2rem .3rem;box-shadow:inset 14px 0 22px -14px rgb(7 11 58 /.35)}
+.face.back{transform:rotateY(180deg);border-radius:1.2rem .3rem .3rem 1.2rem;box-shadow:inset -14px 0 22px -14px rgb(7 11 58 /.4)}
+.face.cover{background:var(--mango);justify-content:space-between}
+.cover h3{font-size:clamp(2.6rem,6vw,4.2rem);font-weight:800;letter-spacing:-.04em;line-height:.92}
+.cover p{font-weight:700}
+.art{background:var(--bg,var(--deep));color:var(--fg,var(--paper));justify-content:space-between}
+.art-word{font-family:var(--display);font-weight:800;font-size:clamp(3rem,8vw,5.6rem);line-height:.86;letter-spacing:-.05em;overflow-wrap:anywhere}
+.art-badge{align-self:flex-start;background:var(--fg,var(--paper));color:var(--bg,var(--deep));padding:.4rem .9rem;border-radius:999px;font-weight:700;font-size:.92rem}
+.strip{display:none}
+.kind{font-weight:700;font-size:.9rem;color:var(--cobalt)}
+.face h3{font-size:clamp(1.6rem,3.2vw,2.1rem);margin-top:.35rem}
+.face .desc{margin-top:.9rem}
+.face ul.pts{margin:.9rem 0 0;padding-left:1.1rem;display:grid;gap:.35rem;font-size:.97rem}
+.face .chips{margin-top:auto;padding-top:1rem}
+.face .chips li{font-size:.8rem;padding:.2rem .65rem}
+.plinks{display:flex;gap:1rem;margin-top:.9rem}
+.plinks a{font-weight:700;color:var(--cobalt)}
+.pgno{position:absolute;bottom:.8rem;right:1.2rem;font-size:.8rem;font-weight:700;opacity:.5}
+
+/* project photos live on the left page of the spread */
+.art.has-photo{isolation:isolate;color:#fff;padding:1.4rem}
+.art.has-photo .art-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}
+.art.has-photo::after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgb(0 0 0 /.4) 0%,rgb(0 0 0 /.05) 38%,rgb(0 0 0 /.88) 100%)}
+.art.has-photo .art-badge{background:#fff;color:var(--ink)}
+.art.has-photo .art-word{color:#fff;text-shadow:0 2px 26px rgb(0 0 0 /.5)}
+
+/* Raahi page: navy gradient, big headline, phone mockup */
+.raahi-page{padding:0;align-items:center;justify-content:flex-start;overflow:hidden;background:radial-gradient(120% 60% at 50% 0%,#18205E 0%,transparent 60%),linear-gradient(180deg,#07072E 0%,#101C5C 42%,#2C6CC0 100%);color:#fff}
+.raahi-copy{padding:2.1rem 1.2rem .5rem;text-align:center;font-family:var(--display);font-weight:800;font-size:clamp(2rem,4.2vw,2.7rem);line-height:.94;letter-spacing:-.035em}
+.raahi-copy span{display:block}
+.raahi-phone{position:relative;width:min(76%,310px);margin-top:auto;height:362px;background:#fff;border:7px solid #0B0B0B;border-bottom:0;border-radius:2rem 2rem 0 0;color:#111;font-family:var(--body);padding:.35rem .55rem 0;box-shadow:0 -12px 36px rgb(0 0 0 /.4);overflow:hidden;font-size:.62rem}
+.raahi-notch{position:absolute;top:.45rem;left:50%;transform:translateX(-50%);width:58px;height:14px;background:#0B0B0B;border-radius:99px}
+.raahi-status{display:flex;justify-content:space-between;font-weight:700;font-size:.55rem;padding:.15rem .2rem .3rem}
+.raahi-head{display:flex;align-items:center;justify-content:space-between;font-weight:700;font-size:.78rem;padding:.15rem 0 .45rem;border-bottom:1px solid #eee}
+.raahi-head .back{font-size:1rem;color:#333}
+.raahi-hello{display:flex;align-items:center;gap:.4rem;margin:.5rem 0 .45rem;padding:.45rem .5rem;border-radius:.6rem;box-shadow:0 4px 14px rgb(0 0 0 /.12);background:#fff;border:1px solid #eee}
+.raahi-hello img{width:30px;height:30px;border-radius:50%;object-fit:cover}
+.raahi-hello b{display:block;font-size:.7rem}
+.raahi-hello small{color:#777;font-size:.58rem}
+.raahi-wave{margin-left:auto;color:#2D5BE3;font-size:.7rem;letter-spacing:-2px}
+.raahi-tabs{display:flex;gap:.35rem;font-size:.55rem;border-bottom:1px solid #eee;padding-bottom:.35rem}
+.raahi-tabs span{padding:.25rem .45rem;border-radius:.35rem;background:#F1F3F9;color:#333}
+.raahi-tabs .on{background:#0B1A6B;color:#fff}
+.raahi-form{padding:.5rem .1rem 0}
+.raahi-form p{font-size:.55rem;font-weight:700;color:#666;margin:0 0 .35rem}
+.raahi-fields{display:grid;grid-template-columns:1fr 1fr;gap:.4rem}
+.raahi-fields label{font-size:.5rem;font-weight:700;color:#333;display:grid;gap:.2rem}
+.raahi-fields i{width:6px;height:6px;border-radius:50%;display:inline-block;margin-right:3px}
+.raahi-fields .g{background:#22A06B}.raahi-fields .r{background:#D94848}
+.raahi-fields input{border:1px solid #E3E6EF;border-radius:.35rem;padding:.35rem .4rem;font-size:.55rem;color:#555;background:#fff}
+.raahi-btn{margin-top:.55rem;width:100%;background:#0B1A6B;color:#fff;border:0;border-radius:.45rem;padding:.5rem;font-weight:700;font-size:.65rem}
+@media (max-width:720px){
+  .raahi-copy{font-size:2rem}
+}
+.book-ctl{display:flex;align-items:center;justify-content:center;gap:1.2rem;margin-top:1.75rem}
+.book-ctl button{width:3.25rem;height:3.25rem;border-radius:50%;border:2px solid var(--paper);background:none;font-size:1.3rem}
+.book-ctl button:hover:not(:disabled){background:var(--paper);color:var(--ink)}
+.book-ctl button:disabled{opacity:.3;cursor:default}
+.book-ctl output{font-weight:700;min-width:9rem;text-align:center}
+@media (max-width:760px){
+  .book-stage{overflow:hidden;margin-inline:-.25rem;padding-inline:.25rem}
+  .book,.book.closed{transform:none;height:560px}
+  .leaf{left:0;width:100%}
+  .face.back{display:none}
+  .face.front{border-radius:1.2rem}
+  .strip{display:flex;align-items:flex-end;justify-content:space-between;margin:-1.4rem -1.4rem 1.1rem;padding:1rem 1.4rem;min-height:5.5rem;background:var(--bg,var(--deep));color:var(--fg,var(--paper));font-family:var(--display);font-weight:800;font-size:2rem;letter-spacing:-.04em;line-height:.9}
+  .strip small{font-family:var(--body);font-size:.75rem;font-weight:700;letter-spacing:0;text-align:right;max-width:9rem;line-height:1.2}
+}
+
+/* steps, products, reviews */
+.steps{list-style:none;padding:0;margin:3rem 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;counter-reset:s}
+.steps li{counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:3rem;height:3rem;border-radius:50%;background:var(--mint);color:var(--ink);font-family:var(--display);font-weight:800;font-size:1.4rem;margin-bottom:1rem}
+.steps li:nth-child(odd)::before{background:var(--mango)}
+.steps p{opacity:.9;margin-top:.4rem}
+@media (max-width:860px){.steps{grid-template-columns:1fr 1fr}}
+@media (max-width:480px){.steps{grid-template-columns:1fr}}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:clamp(2rem,5vw,4rem)}
+@media (max-width:820px){.two{grid-template-columns:1fr}}
+.two h2{font-size:clamp(2rem,5vw,3.2rem)}
+.soon{list-style:none;padding:0;margin:1.75rem 0 0;display:grid;gap:.75rem}
+.soon li{display:flex;justify-content:space-between;gap:1rem;align-items:center;padding:1rem 1.2rem;border-radius:1rem;background:rgb(251 247 236 /.08)}
+.soon em{font-style:normal;font-size:.85rem;font-weight:700;color:var(--mango);white-space:nowrap}
+.empty{margin-top:1.75rem;padding:1.6rem;border:2px dashed rgb(251 247 236 /.4);border-radius:1.2rem}
+.empty a{font-weight:700;color:var(--mint)}
+
+/* contact */
+.contact{background:var(--paper);color:var(--ink)}
+.contact h2{font-size:clamp(2.6rem,8.5vw,6rem);font-weight:800}
+.contact .lede{opacity:1}
+form{margin-top:2.5rem;display:grid;gap:1.6rem;max-width:46rem}
+label{display:block;font-family:var(--display);font-weight:700;font-size:1.35rem;letter-spacing:-.015em;margin-bottom:.6rem}
+textarea,input[type=text]{width:100%;font:inherit;font-size:1.1rem;color:var(--ink);background:#fff;border:2px solid var(--ink);border-radius:1rem;padding:1rem 1.1rem}
+textarea{min-height:8.5rem;resize:vertical}
+textarea:focus,input:focus{outline:3px solid var(--cobalt);outline-offset:2px}
+.picks{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.7rem}
+.picks button{border:2px solid var(--ink);background:none;border-radius:999px;padding:.4rem .95rem;font-weight:600;min-height:2.6rem}
+.picks button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.err{color:#B3261E;font-weight:600;font-size:.95rem;margin-top:.45rem;min-height:1.2em}
+.send{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center}
+.contact .btn-main{background:var(--cobalt);color:#fff}
+.contact .btn-main:hover{background:#4a2dd0}
+.contact .btn-line{border-color:var(--ink);color:var(--ink)}
+.contact .btn-line:hover{background:var(--ink);color:var(--paper)}
+.status{font-weight:600;min-height:1.5em}
+.linkbtn{background:none;border:0;padding:0;font-weight:700;text-decoration:underline;color:var(--cobalt)}
+
+footer{background:#06030E;padding-block:2.5rem;font-size:.95rem}
+.foot{display:flex;flex-wrap:wrap;gap:1rem 2rem;justify-content:space-between;align-items:center}
+.foot nav{display:flex;flex-wrap:wrap;gap:1.25rem}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition-duration:.01ms!important}
+  html{scroll-behavior:auto}
+}
+</style>
+</head>
+<body>
+
+<canvas id="grid" aria-hidden="true"></canvas>
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="#top" aria-label="ParthDeb home"><b>Parth</b><i>Deb</i></a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#team">Team</a>
+      <a href="#services">Services</a>
+      <a href="#work">Work</a>
+      <a class="btn btn-main" href="#contact">Start a project</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero wrap">
+    <h1 class="mark" aria-label="ParthDeb"><span class="half half-p" aria-hidden="true">Parth</span><span class="half half-d" aria-hidden="true">Deb</span></h1>
+    <div class="hero-rest hero-copy">
+      <h2>You bring the idea. The two of us ship it.</h2>
+      <div>
+        <p>Parthib and Debashis are two developers who design, build and launch websites, apps, backends and AI agents. You talk to the people writing the code.</p>
+        <div class="hero-cta">
+          <a class="btn btn-main" href="#contact">Tell us what to build</a>
+          <a class="btn btn-line" href="#work">See our work</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band band-deep" id="team">
+    <div class="wrap">
+      <h2>Meet both halves of the name</h2>
+      <p class="lede">Tap a face to open the full profile: skills, experience and wins.</p>
+      <div class="duo-grid" id="duo"></div>
+    </div>
+  </section>
+
+  <section class="band" id="services">
+    <div class="wrap">
+      <h2>What we build</h2>
+      <p class="lede">One team from first sketch to launch, so nothing gets lost between a designer, a frontend shop and a backend contractor.</p>
+      <ul class="svc" id="svc"></ul>
+    </div>
+  </section>
+
+  <section class="band band-deep" id="work">
+    <div class="wrap">
+      <h2>The project book</h2>
+      <p class="lede">Flip through what we have built. Tap a page, swipe, or use the arrow keys.</p>
+      <div class="book-stage">
+        <div class="book closed" id="book" tabindex="0" role="group" aria-label="Project book. Use left and right arrow keys to turn pages."></div>
+      </div>
+      <div class="book-ctl">
+        <button type="button" id="prev" aria-label="Previous page">&#8592;</button>
+        <output id="pageOut" aria-live="polite">Cover</output>
+        <button type="button" id="next" aria-label="Next page">&#8594;</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <h2>How a project runs</h2>
+      <ol class="steps">
+        <li><h3>You describe it</h3><p>Send us what you want built and your budget. Two lines is enough to start.</p></li>
+        <li><h3>We scope it</h3><p>You get a fixed price, a timeline and a clear list of what is included.</p></li>
+        <li><h3>We build it</h3><p>You see working progress every week and can change direction early.</p></li>
+        <li><h3>We launch it</h3><p>We deploy it, hand over the code and stay available for fixes.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="band band-ink">
+    <div class="wrap two">
+      <div>
+        <h2>Products we are making</h2>
+        <p class="lede">Templates and tools from our own toolbox, packaged so you can use them without hiring us.</p>
+        <ul class="soon" id="products"></ul>
+      </div>
+      <div>
+        <h2>Client reviews</h2>
+        <p class="lede">Every delivered project gets added to the book, with the client's own words next to it.</p>
+        <div class="empty" id="reviews">
+          <p>We are booking our first studio clients now, so this space is still empty. <a href="#contact">Be the first name here.</a></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band contact" id="contact">
+    <div class="wrap">
+      <h2>Tell us what to build</h2>
+      <p class="lede">Two answers and we take it from there. Your email app opens with the message ready to send.</p>
+      <form id="brief" novalidate>
+        <div>
+          <label for="project">What do you want built?</label>
+          <textarea id="project" name="project" placeholder="A booking site for my salon with online payments" aria-describedby="projectErr" required></textarea>
+          <p class="err" id="projectErr" role="alert"></p>
+        </div>
+        <div>
+          <label for="budget">What is your budget?</label>
+          <input type="text" id="budget" name="budget" placeholder="$1,500" autocomplete="off" aria-describedby="budgetErr" required>
+          <div class="picks" id="picks" aria-label="Quick budget picks">
+            <button type="button" aria-pressed="false">Under $500</button>
+            <button type="button" aria-pressed="false">$500 to $1,500</button>
+            <button type="button" aria-pressed="false">$1,500 to $5,000</button>
+            <button type="button" aria-pressed="false">$5,000+</button>
+            <button type="button" aria-pressed="false">Not sure yet</button>
+          </div>
+          <p class="err" id="budgetErr" role="alert"></p>
+        </div>
+        <div class="send">
+          <button class="btn btn-main" type="submit">Connect via email</button>
+          <a class="btn btn-line" id="callBtn" href="#">Call us</a>
+        </div>
+        <p class="status" id="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <a class="logo" href="#top"><b>Parth</b><i>Deb</i></a>
+    <nav aria-label="Contact links" id="footLinks"></nav>
+    <span id="year"></span>
+  </div>
+</footer>
+
+<dialog class="sheet" id="sheet" aria-labelledby="sheetName">
+  <button class="sheet-close" type="button" id="sheetClose" aria-label="Close profile">&#10005;</button>
+  <div class="sheet-in" id="sheetBody"></div>
+</dialog>
+
+<script>
+/* =====================================================================
+   EDIT EVERYTHING HERE. The page is built from this one object.
+   Lines marked PLACEHOLDER are dummy content: replace before you share.
+   To use a real photo, set  photo: "images/parthib.jpg"  on a developer.
+   ===================================================================== */
+const SITE = {
+  email: "parthdeb2@gmail.com",
+  phone: "+916297172118",            // used by the Call us button
+  phoneLabel: "+91 62971 72118",
+  socials: [                          // PLACEHOLDER links for the studio accounts
+    { label: "X", url: "#" },
+    { label: "LinkedIn", url: "#" },
+    { label: "GitHub", url: "#" }
+  ],
+
+  devs: [
+    {
+      id: "parthib",
+      name: "Parthib Mukherjee",
+      role: "Backend and AI engineer",
+      photo: "",
+      bio: "Parthib builds AI systems on Google Cloud: voice agents, RAG pipelines and reporting automation. He works in Go, Python and TypeScript, maintains open source, and has won two hackathons. Based in Gurugram.",
+      skills: ["Go", "Python", "TypeScript", "JavaScript", "SQL", "Gemini API", "Vertex AI", "LangChain", "RAG", "TTS and STT", "promptfoo", "Docker", "Kubernetes", "GitHub Actions", "REST and GraphQL", "WebSockets", "LiveKit", "PostgreSQL", "MongoDB", "Redis", "Firestore", "BigQuery", "Google Cloud", "AWS", "Azure"],
+      experience: [
+        { title: "Backend and AI Engineer", where: "Cabswale", when: "2026 to now", what: "Leads an AI voice-agent backend on Cloud Run at 5,000 daily users, with LLM tool-calling, RAG and streaming TTS." },
+        { title: "Backend and AI Intern", where: "Cabswale", when: "2025 to 2026", what: "Cut API cost by 80%, fixed a Firestore cold-start bug, and shipped a browser-automation agent for government portals." }
+      ],
+      education: ["B.Tech in Computer Science and Engineering, MAKAUT, 2022 to 2026, CGPA 8.38"],
+      wins: ["Winner, MetaMorph Hackathon 2025 with Aayojan.AI", "Track Winner, Hack4Bengal 2.0", "Top 20 of 25,000+ teams, puch.ai Hackathon", "Open-source contributor to FluxCD and Anchore"],
+      links: [
+        { label: "GitHub", url: "https://github.com/hawkaii" },
+        { label: "LinkedIn", url: "https://www.linkedin.com/in/hawkaii" },
+        { label: "Portfolio", url: "https://hawkaii.github.io" }
+      ]
+    },
+    {
+      id: "debashis",
+      name: "Debashis Bera",
+      role: "AI/ML engineer and full-stack developer",
+      photo: "",
+      bio: "Debashis builds LLM applications, multi-agent systems and RAG pipelines, and the full-stack apps around them. He has shipped AI features inside a production ERP, evaluated models for Turing, and now mentors an AI/ML batch.",
+      skills: ["Python", "TypeScript", "C++", "LangChain", "LangGraph", "RAG", "Gemini API", "Next.js", "React", "Flask", "MongoDB", "MySQL", "Neo4j", "Qdrant", "Docker", "Playwright"],
+      experience: [
+        { title: "AI and ML mentor, Python and DBMS instructor", where: "TechNex Cloud Networks", when: "Jul 2026 to now", what: "Teaches ML, GenAI, LangChain, LangGraph and vector databases. Students finish by building their own agentic AI platform." },
+        { title: "AI model evaluator", where: "Turing", when: "Aug to Oct 2026", what: "Evaluated LLM outputs and fairness, and added verifiers for reliable assessment at scale." },
+        { title: "AI developer intern", where: "J D Jones & Co", when: "Jul to Aug 2026", what: "Worked on the marketing module of an AI-native ERP for a 100-year-old manufacturer." }
+      ],
+      education: ["B.Tech in CSE, MAKAUT, 2022 to 2026, CGPA 8.63", "GATE 2026 qualified, CS and IT"],
+      wins: ["Winner, MetaMorph Season-1 (36-hour hackathon) with Aayojan.AI", "Best Use of Composio, Hack4Bengal 3.0 with Narada Bot", "AI/ML core member, GDSC MAKAUT, mentored 100+ students"],
+      links: [
+        { label: "GitHub", url: "https://github.com/Debashis7307" },
+        { label: "LinkedIn", url: "https://linkedin.com/in/debashis-bera" },
+        { label: "Portfolio", url: "https://deb-folio.vercel.app" }
+      ]
+    }
+  ],
+
+  services: [
+    ["Websites and web apps", "Landing pages, dashboards, booking and e-commerce, built with React and Next.js."],
+    ["Mobile apps", "Android and iOS apps from one codebase, ready for the stores."],
+    ["Backends and APIs", "Databases, auth, payments and integrations that hold up under real traffic."],
+    ["AI agents and chatbots", "Assistants trained on your documents, and agents that carry out multi-step work."],
+    ["Automation", "Scraping, outreach, reporting and the repetitive jobs your team does by hand."],
+    ["Design", "Interfaces and brand visuals designed by the people who will build them."]
+  ],
+
+  /* bg / fg set the colours of the picture page for each project */
+  projects: [
+    {
+      word: "Raahi", kind: "Work build", title: "Raahi, the Cabswale voice agent", badge: "5,000 daily users",
+      bg: "#24124D", fg: "#7CF5C4",
+      desc: "An in-app voice assistant that answers driver questions and runs support tickets.",
+      points: ["Event-driven Node.js backend on Cloud Run with WebSockets; 310k queries logged to BigQuery in two weeks.", "LLM tool-calling, Hinglish RAG and Redis memory; streaming TTS cut API cost by 80%."],
+      stack: ["Node.js", "Vertex AI", "Redis", "BigQuery", "WebSockets", "Cloud Run"],
+      links: [{ label: "Play Store", url: "https://play.google.com/store/apps/details?id=com.app.cabswalle" }]
+    },
+    {
+      word: "Job Agent", kind: "Personal build", title: "Deb Job Agent", badge: "1,831-contact campaign",
+      bg: "#24124D", fg: "#7CF5C4",
+      desc: "An autonomous system that finds jobs and runs outreach on its own.",
+      points: ["Scrapes 6 job portals every day and scores each job against a resume with the Gemini API.", "Sends 50 personalised emails a day with MX validation, bounce detection and a monitoring dashboard."],
+      stack: ["LangGraph", "Playwright", "Gemini", "Mem0", "Flask"],
+      links: [{ label: "Live dashboard", url: "https://job-agent-dashboard-uxfg.onrender.com" }]
+    },
+    {
+      word: "Shoku", kind: "Hackathon build", title: "Shoku, a cooking journal that reads reels", badge: "Meta Global AI Hackathon",
+      bg: "#FFB627", fg: "#120A24",
+      photo: "https://raw.githubusercontent.com/hawkaii/parthdeb-assets/main/shoku.png",
+      desc: "Import a reel from Instagram or YouTube and Shoku turns it into a step-by-step recipe in your journal.",
+      points: ["Reads captions, comments, subtitles, audio and frames, then structures the recipe with schema-constrained JSON.", "Links each step to its ingredients and remembers the version you preferred."],
+      stack: ["Flutter", "FastAPI", "Muse Spark", "Python"],
+      links: [
+        { label: "Live site", url: "https://shoku.gradientdescent.wiki" },
+        { label: "GitHub", url: "https://github.com/hawkaii/shoku" }
+      ]
+    },
+    {
+      word: "Wisp", kind: "Android app", title: "Wisp, save any link as a note", badge: "Share sheet to Markdown",
+      bg: "#7CF5C4", fg: "#120A24",
+      photo: "https://raw.githubusercontent.com/hawkaii/parthdeb-assets/main/wisp.png",
+      desc: "Share a link from any app and Wisp writes one Markdown note into your Obsidian folder.",
+      points: ["No account, no backend; the notes are plain files you own.", "Extracts YouTube, articles, IMDb, Letterboxd, X, Reddit and Instagram pages, and downloads the image once."],
+      stack: ["Kotlin", "Jetpack Compose", "WorkManager", "Room"],
+      links: [{ label: "GitHub", url: "https://github.com/hawkaii/wisp" }]
+    },
+    {
+      word: "Aayojan .AI", kind: "Hackathon winner", title: "Aayojan.AI", badge: "Winner, MetaMorph Season-1",
+      bg: "#FFB627", fg: "#120A24",
+      desc: "An AI-driven platform for running heritage events, built in 36 hours.",
+      points: ["Multilingual content generation and an AI poster maker.", "Smart finance tracking with role-based dashboards."],
+      stack: ["Next.js", "TypeScript", "Prisma", "MySQL", "Gemini 2.5"],
+      links: []
+    },
+    {
+      word: "Narada Bot", kind: "Hackathon track winner", title: "Narada Bot", badge: "Best Use of Composio, Hack4Bengal 3.0",
+      bg: "#7CF5C4", fg: "#120A24",
+      desc: "Add a one-line description of what Narada Bot does.",   // PLACEHOLDER
+      points: ["Add the main feature.", "Add the result or what the judges liked."], // PLACEHOLDER
+      stack: ["Composio"],
+      links: []
+    },
+    {
+      word: "ECG XAI", kind: "Research build", title: "Explainable arrhythmia detection", badge: "98% accuracy on MIT-BIH",
+      bg: "#5B3BEB", fg: "#FBF7EC",
+      desc: "A model that detects arrhythmia from ECG signals and shows doctors why.",
+      points: ["CWT features, GAN-based class balancing and a CNN (AlexNet).", "Grad-CAM highlights the part of the signal behind each prediction."],
+      stack: ["Python", "CNN", "GAN", "Grad-CAM"],
+      links: []
+    },
+    {
+      word: "Aarav", kind: "Personal build", title: "Aarav, a personal AI assistant", badge: "Voice-driven",
+      bg: "#120A24", fg: "#FFB627",
+      desc: "A voice assistant that listens, answers and automates everyday tasks.",
+      points: ["Speech recognition in, natural speech out through ElevenLabs.", "Modular pipelines so new skills are easy to add."],
+      stack: ["Python", "Gemini", "ElevenLabs"],
+      links: []
+    },
+    {
+      word: "Obia", kind: "Open source", title: "Obia", badge: "800+ files in under a second",
+      bg: "#FFB627", fg: "#120A24",
+      desc: "A terminal app that turns an Obsidian vault into a task manager.",
+      points: ["Parses and rewrites markdown checkboxes in place, with fuzzy search and filterable views.", "Two-way CalDAV sync of VTODOs with Nextcloud, Radicale and iCloud Reminders."],
+      stack: ["Go", "Bubble Tea", "CalDAV"],
+      links: [{ label: "GitHub", url: "https://github.com/hawkaii/obia" }]
+    }
+  ],
+
+  products: [  // PLACEHOLDER product names
+    ["AI agent starter kit", "In the works"],
+    ["Next.js SaaS template", "In the works"],
+    ["Developer portfolio template", "In the works"]
+  ],
+
+  reviews: []  // add { quote: "...", name: "...", company: "..." } after each delivery
+};
+
+/* ---------- helpers ---------- */
+const $ = (s, r = document) => r.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const ext = u => u.startsWith("http") ? ' target="_blank" rel="noopener"' : "";
+
+/* ---------- live grid background ----------
+   Cells light up under the pointer (mango on the left half, mint on the right),
+   and two light pulses, one per developer, run along the grid lines. */
+(() => {
+  const cv = $("#grid"), cx = cv.getContext("2d");
+  const MANGO = "255,182,39", MINT = "124,245,196";
+  let W, H, S, cols, rows, dpr, lit = new Map(), runners = [], last = 0, sy = 0;
+  function size() {
+    dpr = Math.min(devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight; S = W < 700 ? 44 : 60;
+    cv.width = W * dpr; cv.height = H * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    cols = Math.ceil(W / S) + 1; rows = Math.ceil(H / S) + 2;
+    runners = [MANGO, MINT, MANGO, MINT].slice(0, W < 700 ? 2 : 4).map((c, i) => spawn(c, i));
+  }
+  function spawn(c, i) {
+    return { c, x: Math.floor(Math.random() * cols), y: Math.floor(Math.random() * rows), dx: i % 2 ? 0 : 1, dy: i % 2 ? 1 : 0, t: 0, tail: [] };
+  }
+  function glow(e) {
+    const gx = Math.floor(e.clientX / S), gy = Math.floor((e.clientY + sy) / S);
+    lit.set(gx + "," + gy, { gx, gy, a: 1, c: e.clientX < W / 2 ? MANGO : MINT });
+  }
+  function frame(now) {
+    const dt = Math.min((now - last) / 1000 || 0, .05); last = now;
+    sy = (scrollY * .25) % S;
+    cx.clearRect(0, 0, W, H);
+    cx.save(); cx.translate(0, -sy);
+    /* grid lines */
+    cx.strokeStyle = "rgba(251,247,236,.1)"; cx.lineWidth = 1; cx.beginPath();
+    for (let i = 0; i <= cols; i++) { cx.moveTo(i * S + .5, 0); cx.lineTo(i * S + .5, rows * S); }
+    for (let j = 0; j <= rows; j++) { cx.moveTo(0, j * S + .5); cx.lineTo(cols * S, j * S + .5); }
+    cx.stroke();
+    /* lit cells fade out */
+    lit.forEach((v, k) => {
+      cx.fillStyle = `rgba(${v.c},${v.a * .28})`; cx.fillRect(v.gx * S + 1, v.gy * S + 1, S - 1, S - 1);
+      cx.strokeStyle = `rgba(${v.c},${v.a * .7})`; cx.strokeRect(v.gx * S + .5, v.gy * S + .5, S, S);
+      v.a -= dt * .9; if (v.a <= 0) lit.delete(k);
+    });
+    /* a random cell sparks now and then, so touch screens are alive too */
+    if (Math.random() < dt * 2.2) {
+      const gx = Math.floor(Math.random() * cols), gy = Math.floor(Math.random() * rows);
+      lit.set(gx + "," + gy, { gx, gy, a: .75, c: Math.random() < .5 ? MANGO : MINT });
+    }
+    /* runners */
+    runners.forEach(r => {
+      r.t += dt * 5;
+      if (r.t >= 1) {
+        r.t = 0; r.tail.unshift([r.x, r.y]); r.tail.length = Math.min(r.tail.length, 7);
+        r.x += r.dx; r.y += r.dy;
+        if (Math.random() < .3) { const turn = Math.random() < .5 ? 1 : -1; [r.dx, r.dy] = r.dx ? [0, turn] : [turn, 0]; }
+        if (r.x < 0 || r.x > cols || r.y < 0 || r.y > rows) { Object.assign(r, spawn(r.c, r.dx ? 0 : 1)); }
+      }
+      const hx = (r.x + r.dx * r.t) * S, hy = (r.y + r.dy * r.t) * S;
+      let px = hx, py = hy; cx.lineWidth = 2; cx.lineCap = "round";
+      [[r.x, r.y], ...r.tail].forEach(([tx, ty], i, arr) => {
+        cx.strokeStyle = `rgba(${r.c},${.85 * (1 - i / arr.length)})`;
+        cx.beginPath(); cx.moveTo(px, py); cx.lineTo(tx * S, ty * S); cx.stroke(); px = tx * S; py = ty * S;
+      });
+      cx.fillStyle = `rgb(${r.c})`; cx.shadowColor = `rgb(${r.c})`; cx.shadowBlur = 14;
+      cx.beginPath(); cx.arc(hx, hy, 3, 0, 7); cx.fill(); cx.shadowBlur = 0;
+    });
+    cx.restore();
+    if (!reduced && !document.hidden) requestAnimationFrame(frame);
+  }
+  size(); addEventListener("resize", size);
+  if (reduced) { runners = []; frame(0); return; }
+  addEventListener("pointermove", glow, { passive: true });
+  addEventListener("pointerdown", glow, { passive: true });
+  document.addEventListener("visibilitychange", () => { if (!document.hidden) { last = performance.now(); requestAnimationFrame(frame); } });
+  requestAnimationFrame(frame);
+})();
+
+/* ---------- character avatars (swap for photos via dev.photo) ---------- */
+function avatar(dev) {
+  if (dev.photo) return `<img src="${esc(dev.photo)}" alt="${esc(dev.name)}">`;
+  const hair = dev.id === "parthib"
+    ? `<path d="M26 50 Q24 18 60 16 Q98 16 95 52 L88 40 L78 46 L68 34 L57 45 L45 33 L37 46 Z" fill="#120A24"/>`
+    : `<path d="M25 52 Q20 16 62 15 Q100 17 95 54 Q88 30 58 32 Q38 33 25 52 Z" fill="#120A24"/>`;
+  const extra = dev.id === "parthib"
+    ? `<path d="M46 86 Q60 97 74 86" fill="none" stroke="#120A24" stroke-width="4" stroke-linecap="round"/>`
+    : `<g fill="none" stroke="#120A24" stroke-width="3"><rect x="33" y="52" width="24" height="20" rx="8"/><rect x="63" y="52" width="24" height="20" rx="8"/><path d="M57 61h6"/></g>
+       <path d="M48 88 Q60 94 72 86" fill="none" stroke="#120A24" stroke-width="4" stroke-linecap="round"/>`;
+  return `<svg viewBox="0 0 120 120" role="img" aria-label="Illustrated avatar of ${esc(dev.name)}">
+    <circle cx="60" cy="60" r="60" fill="#FBF7EC"/>
+    <ellipse cx="60" cy="64" rx="35" ry="38" fill="${dev.id === "parthib" ? "#FFB627" : "#7CF5C4"}" stroke="#120A24" stroke-width="3"/>
+    ${hair}
+    <circle cx="45" cy="62" r="7.5" fill="#fff"/><circle cx="75" cy="62" r="7.5" fill="#fff"/>
+    <g class="pupil"><circle cx="45" cy="62" r="3.6" fill="#120A24"/><circle cx="75" cy="62" r="3.6" fill="#120A24"/></g>
+    ${extra}
+  </svg>`;
+}
+
+/* ---------- hero wordmark: letters gain weight near the pointer ---------- */
+const letters = [];
+document.querySelectorAll(".half").forEach(h => {
+  h.innerHTML = [...h.textContent].map(c => `<span class="ch">${c}</span>`).join("");
+  letters.push(...h.children);
+});
+if (!reduced) {
+  if (matchMedia("(hover:hover) and (pointer:fine)").matches) {
+    addEventListener("pointermove", e => {
+      letters.forEach(l => {
+        const r = l.getBoundingClientRect();
+        const d = Math.hypot(e.clientX - (r.left + r.width / 2), e.clientY - (r.top + r.height / 2));
+        l.style.setProperty("--w", Math.round(560 + 240 * Math.max(0, 1 - d / 320)));
+      });
+    }, { passive: true });
+  } else {
+    /* touch devices: one weight wave after the two halves join */
+    letters.forEach((l, i) => setTimeout(() => {
+      l.style.setProperty("--w", 800);
+      setTimeout(() => l.style.setProperty("--w", 560), 260);
+    }, 1100 + i * 90));
+  }
+}
+
+/* ---------- team cards ---------- */
+const duo = $("#duo");
+duo.innerHTML = SITE.devs.map(d => `
+  <button class="dev" type="button" data-dev="${d.id}" aria-haspopup="dialog">
+    <span class="dev-in">
+      <span class="avatar">${avatar(d)}</span>
+      <span class="dev-name">${esc(d.name.split(" ")[0])}</span>
+      <span class="dev-role">${esc(d.role)}</span>
+      <span class="dev-open">Open profile</span>
+    </span>
+  </button>`).join("");
+
+/* eyes follow the pointer or finger */
+if (!reduced) {
+  const look = e => document.querySelectorAll(".avatar svg").forEach(svg => {
+    const r = svg.getBoundingClientRect();
+    if (!r.width) return;
+    const a = Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2));
+    const p = svg.querySelector(".pupil");
+    if (p) p.style.transform = `translate(${Math.cos(a) * 3}px, ${Math.sin(a) * 3}px)`;
+  });
+  addEventListener("pointermove", look, { passive: true });
+  addEventListener("pointerdown", look, { passive: true });
+
+  /* cards tilt toward the pointer */
+  duo.querySelectorAll(".dev").forEach(b => {
+    b.addEventListener("pointermove", e => {
+      if (e.pointerType !== "mouse") return;
+      const r = b.getBoundingClientRect();
+      b.firstElementChild.style.setProperty("--ry", ((e.clientX - r.left) / r.width - .5) * 10 + "deg");
+      b.firstElementChild.style.setProperty("--rx", (.5 - (e.clientY - r.top) / r.height) * 10 + "deg");
+    });
+    b.addEventListener("pointerleave", () => {
+      b.firstElementChild.style.setProperty("--ry", "0deg");
+      b.firstElementChild.style.setProperty("--rx", "0deg");
+    });
+  });
+}
+
+/* ---------- profile sheet ---------- */
+const sheet = $("#sheet"), sheetBody = $("#sheetBody");
+let opener = null;
+function openSheet(dev, x, y) {
+  let i = 0; const n = () => `style="--i:${i++}"`;
+  sheet.style.setProperty("--c", dev.id === "parthib" ? "var(--mango)" : "var(--mint)");
+  sheet.style.setProperty("--x", x + "px");
+  sheet.style.setProperty("--y", y + "px");
+  sheetBody.innerHTML = `
+    <div class="sheet-head">
+      <span class="avatar">${avatar(dev)}</span>
+      <div><h2 id="sheetName">${esc(dev.name)}</h2><p class="role">${esc(dev.role)}</p></div>
+    </div>
+    <div class="stagger">
+      <p class="bio" ${n()}>${esc(dev.bio)}</p>
+      <div class="sheet-cols">
+        <section ${n()}><h3>Skills</h3><ul class="chips">${dev.skills.map(s => `<li>${esc(s)}</li>`).join("")}</ul></section>
+        <section ${n()}><h3>Wins</h3><ul class="plain">${dev.wins.map(s => `<li>${esc(s)}</li>`).join("")}</ul></section>
+        <section ${n()}><h3>Experience</h3><ul class="jobs">${dev.experience.map(j => `<li><strong>${esc(j.title)}</strong><span>${esc(j.where)}, ${esc(j.when)}</span>${esc(j.what)}</li>`).join("")}</ul></section>
+        <section ${n()}><h3>Education</h3><ul class="plain">${dev.education.map(s => `<li>${esc(s)}</li>`).join("")}</ul></section>
+      </div>
+      <div class="sheet-links" ${n()}>${dev.links.map(l => `<a href="${esc(l.url)}"${ext(l.url)}>${esc(l.label)}</a>`).join("")}<a href="#contact" data-close>Work with ${esc(dev.name.split(" ")[0])}</a></div>
+    </div>`;
+  sheet.showModal();
+  sheet.scrollTop = 0;
+  requestAnimationFrame(() => sheet.classList.add("open"));
+}
+function closeSheet() {
+  sheet.classList.remove("open");
+  setTimeout(() => { sheet.close(); opener && opener.focus(); }, reduced ? 0 : 450);
+}
+duo.addEventListener("click", e => {
+  const b = e.target.closest(".dev"); if (!b) return;
+  opener = b;
+  const r = b.getBoundingClientRect();
+  openSheet(SITE.devs.find(d => d.id === b.dataset.dev), e.clientX || r.left + r.width / 2, e.clientY || r.top + r.height / 2);
+});
+$("#sheetClose").addEventListener("click", closeSheet);
+sheet.addEventListener("cancel", e => { e.preventDefault(); closeSheet(); });
+sheetBody.addEventListener("click", e => { if (e.target.closest("[data-close]")) closeSheet(); });
+
+/* ---------- services, products, reviews, footer ---------- */
+$("#svc").innerHTML = SITE.services.map(([a, b]) => `<li><strong>${esc(a)}</strong><span>${esc(b)}</span></li>`).join("");
+$("#products").innerHTML = SITE.products.map(([a, b]) => `<li><span>${esc(a)}</span><em>${esc(b)}</em></li>`).join("");
+if (SITE.reviews.length) {
+  const box = $("#reviews"); box.className = "soon"; box.style.listStyle = "none";
+  box.innerHTML = SITE.reviews.map(r => `<blockquote style="margin:0;padding:1.2rem;border-radius:1rem;background:rgb(251 247 236 /.08)"><p>${esc(r.quote)}</p><footer style="background:none;padding:.6rem 0 0;font-weight:700">${esc(r.name)}, ${esc(r.company)}</footer></blockquote>`).join("");
+}
+$("#footLinks").innerHTML = `<a href="mailto:${SITE.email}">${SITE.email}</a><a href="tel:${SITE.phone}">${SITE.phoneLabel}</a>` + SITE.socials.map(s => `<a href="${esc(s.url)}"${ext(s.url)}>${esc(s.label)}</a>`).join("");
+$("#callBtn").href = "tel:" + SITE.phone;
+$("#year").textContent = "© " + new Date().getFullYear() + " ParthDeb";
+
+/* ---------- project book ---------- */
+const book = $("#book"), P = SITE.projects;
+const raahiArt = () => `<div class="face back art raahi-page">
+  <div class="raahi-copy"><span>Raahi –</span><span>AI Driver</span><span>Assistant</span></div>
+  <div class="raahi-phone">
+    <span class="raahi-notch"></span>
+    <div class="raahi-status"><span>15:15</span><span>••• 68</span></div>
+    <div class="raahi-head"><span class="back">‹</span><span>Raahi</span><span></span></div>
+    <div class="raahi-hello">
+      <img src="https://raw.githubusercontent.com/hawkaii/parthdeb-assets/main/raahi.jpg" alt="">
+      <div><b>Hello! I'm Raahi</b><small>Raahi is speaking…</small></div>
+      <span class="raahi-wave">||||</span>
+    </div>
+    <div class="raahi-tabs"><span class="on">Duties</span><span>Suvidha</span><span>Support</span></div>
+    <div class="raahi-form">
+      <p>Search Parameters</p>
+      <div class="raahi-fields">
+        <label><span><i class="g"></i>Pickup City</span><input placeholder="e.g. Delhi" readonly></label>
+        <label><span><i class="r"></i>Drop City</span><input placeholder="None" readonly></label>
+      </div>
+      <button class="raahi-btn" type="button">Find Duties</button>
+    </div>
+  </div>
+</div>`;
+const art = (p) => p.word === "Raahi"
+  ? raahiArt()
+  : `<div class="face back art${p.photo ? " has-photo" : ""}" style="--bg:${p.bg};--fg:${p.fg}">${p.photo ? `<img class="art-img" src="${esc(p.photo)}" alt="" loading="lazy">` : ""}<span class="art-badge">${esc(p.badge)}</span><span class="art-word">${esc(p.word)}</span></div>`;
+const endArt = `<div class="face back art" style="--bg:#5B3BEB;--fg:#FFB627"><span class="art-badge">Next page</span><span class="art-word">Your project</span></div>`;
+let html = `<div class="leaf"><div class="face front cover"><p>ParthDeb</p><h3>The project book</h3><p>Tap to open</p></div>${art(P[0])}</div>`;
+P.forEach((p, i) => {
+  html += `<div class="leaf"><div class="face front">
+      <div class="strip" style="--bg:${p.bg};--fg:${p.fg}"><span>${esc(p.word)}</span><small>${esc(p.badge)}</small></div>
+      <span class="kind">${esc(p.kind)}</span>
+      <h3>${esc(p.title)}</h3>
+      <p class="desc">${esc(p.desc)}</p>
+      <ul class="pts">${p.points.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
+      ${p.links.length ? `<div class="plinks">${p.links.map(l => `<a href="${esc(l.url)}"${ext(l.url)}>${esc(l.label)}</a>`).join("")}</div>` : ""}
+      <ul class="chips">${p.stack.map(s => `<li>${esc(s)}</li>`).join("")}</ul>
+      <span class="pgno">${i + 1} / ${P.length}</span>
+    </div>${i < P.length - 1 ? art(P[i + 1]) : endArt}</div>`;
+});
+html += `<div class="leaf"><div class="face front cover" style="background:var(--mint)"><p>This page is free</p><h3>Your project goes here</h3><p><a class="btn btn-main" style="background:var(--ink);color:var(--paper)" href="#contact">Tell us what to build</a></p></div></div>`;
+book.innerHTML = html;
+
+const leaves = [...book.children], LAST = leaves.length - 1;
+let page = 0;
+const stack = () => leaves.forEach((l, i) => l.style.zIndex = i < page ? i + 1 : leaves.length - i);
+function label() {
+  $("#pageOut").textContent = page === 0 ? "Cover" : page === LAST ? "Your project" : `${P[page - 1].title}`;
+  $("#prev").disabled = page === 0; $("#next").disabled = page === LAST;
+  book.classList.toggle("closed", page === 0);
+}
+function turn(dir) {
+  if (dir > 0 && page < LAST) { const l = leaves[page]; l.style.zIndex = 50; l.classList.add("flipped"); page++; }
+  else if (dir < 0 && page > 0) { page--; const l = leaves[page]; l.style.zIndex = 50; l.classList.remove("flipped"); }
+  else return;
+  setTimeout(stack, reduced ? 0 : 450); label();
+}
+stack(); label();
+$("#next").addEventListener("click", () => turn(1));
+$("#prev").addEventListener("click", () => turn(-1));
+book.addEventListener("click", e => {
+  if (e.target.closest("a")) return;
+  turn(e.target.closest(".back") ? -1 : 1);
+});
+book.addEventListener("keydown", e => {
+  if (e.key === "ArrowRight") { e.preventDefault(); turn(1); }
+  if (e.key === "ArrowLeft") { e.preventDefault(); turn(-1); }
+});
+let sx = null, sy = 0;
+book.addEventListener("touchstart", e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+book.addEventListener("touchend", e => {
+  if (sx === null) return;
+  const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; sx = null;
+  if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy) * 1.5) { turn(dx < 0 ? 1 : -1); book.dataset.swiped = "1"; setTimeout(() => delete book.dataset.swiped, 350); }
+}, { passive: true });
+book.addEventListener("click", e => { if (book.dataset.swiped) e.stopImmediatePropagation(); }, true);
+
+/* ---------- contact form: builds the email ---------- */
+const form = $("#brief"), fProject = $("#project"), fBudget = $("#budget"), status = $("#status");
+$("#picks").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  [...$("#picks").children].forEach(x => x.setAttribute("aria-pressed", x === b));
+  fBudget.value = b.textContent; $("#budgetErr").textContent = "";
+});
+fBudget.addEventListener("input", () => [...$("#picks").children].forEach(x => x.setAttribute("aria-pressed", "false")));
+const message = () => `Hi Parthib and Debashis,\n\nWhat I want built:\n${fProject.value.trim()}\n\nMy budget: ${fBudget.value.trim()}\n\nSent from the ParthDeb site.`;
+form.addEventListener("submit", e => {
+  e.preventDefault();
+  const p = fProject.value.trim(), b = fBudget.value.trim();
+  $("#projectErr").textContent = p ? "" : "Tell us what you want built, even one line.";
+  $("#budgetErr").textContent = b ? "" : "Add a budget, or pick Not sure yet.";
+  if (!p) return fProject.focus();
+  if (!b) return fBudget.focus();
+  const subject = "New project: " + (p.length > 60 ? p.slice(0, 57) + "..." : p).replace(/\s+/g, " ");
+  location.href = `mailto:${SITE.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(message())}`;
+  status.innerHTML = `Your email app should open with the message ready. Nothing opened? <button type="button" class="linkbtn" id="copy">Copy the message</button> and send it to ${SITE.email}.`;
+});
+status.addEventListener("click", async e => {
+  if (e.target.id !== "copy") return;
+  try { await navigator.clipboard.writeText(message()); status.textContent = `Copied. Paste it into an email to ${SITE.email}.`; }
+  catch { status.textContent = `Copy did not work on this browser. Email us at ${SITE.email}.`; }
+});
+</script>
+</body>
+</html>
